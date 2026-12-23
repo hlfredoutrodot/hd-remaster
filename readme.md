@@ -98,8 +98,9 @@ H&D Remaster is a version of H&D Deluxe which is mixed with H&D Original files a
 
 ## Download
 
-**Windows users:** Download the latest version in the [Release section](https://github.com/hlfredoutrodot/hd-remaster/releases)
-**Linux users:** see the - [Installation on Linux section ](https://github.com/hlfredoutrodot/hd-remaster/blob/main/install-linux.md)
+- **Windows users:** Download the latest version in the [Release section](https://github.com/hlfredoutrodot/hd-remaster/releases)
+
+- **Linux users:** see the - [Installation on Linux section ](https://github.com/hlfredoutrodot/hd-remaster/blob/main/install-linux.md)
 
 ## Install stand-alone
 
