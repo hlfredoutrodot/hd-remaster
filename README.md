@@ -130,7 +130,7 @@ For PCs that run with DirectX 11,using the DxWrapper can be a solution to make t
 
 ## Update
 
-Just verify you're current version in the file "version.txt". If there is a newer, download it in the release section of this repository. Extract it in the folder of the instance you want to update and replace files.
+Just verify your current version in the file "version.txt". If there is a newer, download it in the release section of this repository. Extract it in the folder of the instance you want to update and replace files.
 
 ## Note
 
