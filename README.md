@@ -130,7 +130,7 @@ For PCs that run with DirectX 11,using the DxWrapper can be a solution to make t
 
 ## Update
 
-Just verify you're current version in the file "version.txt". If there is a newer, download it in the release section of this repository. Extract it in the folder of the instance you want to update and replace files.
+Just verify your current version in the file "version.txt". If there is a newer, download it in the release section of this repository. Extract it in the folder of the instance you want to update and replace files.
 
 ## Note
 
@@ -158,10 +158,10 @@ Please, do not forget to add the DLL present in the \\editor\\plugins\\DLL folde
 
 By default the game keeps his settings in the windows registry. It also seek for the Installation Path and if it's not present, it block the launch of the game. The keys where the settings are stored are in the user section of the registry but the InstallPath key is admin-righted. 
 
-Since that, I added the ```\\bin\\regadd.reg``` to add manually the key when you're admin.
+Since that, I added the ```\bin\\regadd.reg``` to add manually the key when you're admin.
 Fortunately, you no more need this manual add, since the urlmon.dll wrap the registry calls and redirect the ```InstallPath``` key to a fake key.
 
-It permit the game to launch without any admin-rights on all systems that you want. (The wine users on linux just have to had a dll redirection ```urlmon = n,b``` in lutris for example.
+It permit the game to launch without any admin-rights on all systems that you want. (The wine users on linux just have to had a dll redirection ```urlmon = n,b``` in lutris for example.)
 
 Only the keys necessary to the settings of the game (keys, etc) are stored in the registry, so synced with the other instances of H&D, installed or standalone.
 
