@@ -1,15 +1,17 @@
 name: Hidden & Dangerous Remaster
 game_slug: hidden-dangerous
-version: GitHub Latest
+version: Latest version from Github
 slug: exact-slug-from-lutris-net-github
 runner: wine
 
 script:
   files:
-    - game_archive: https://github.com/hlfredoutrodot/hd-remaster/releases/download/latest/hd-remaster.win.zip
+    - game_archive: https://github.com/hlfredoutrodot/hd-remaster/releases/latest/download/hd-remaster.win.zip
+    - game_icon: https://raw.githubusercontent.com/hlfredoutrodot/hd-remaster/main/icon.png
 
   game:
     arch: win64
+    args: language $INPUT_LANG
     exe: $GAMEDIR/drive_c/Game/bin/hde.exe
     prefix: $GAMEDIR
     working_dir: $GAMEDIR/drive_c/Game/
@@ -19,12 +21,31 @@ script:
         name: create_prefix
         arch: win64
         prefix: $GAMEDIR
+    - task:
+        name: winetricks
+        app: directplay
+        prefix: $GAMEDIR
+        silent: true
     - extract:
         file: game_archive
         dst: $GAMEDIR/drive_c/Game/
+    - copy:
+        src: game_icon
+        dst: ~/.local/share/icons/hicolor/256x256/apps/lutris_hidden-dangerous.png
+    - input_menu:
+        description: "Choose the game's language:"
+        id: LANG
+        options:
+          - English: English
+          - French: Français
+          - German: Deutsch
+          - Spanish: Español
+          - Italian: Italiano
+        preselect: English
 
   wine:
     dxvk: true
     overrides:
       urlmon.dll: n,b
+      inet2.dll: n,b
 
