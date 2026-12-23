@@ -1,0 +1,30 @@
+name: Hidden & Dangerous Remaster
+game_slug: hidden-dangerous
+version: GitHub Latest
+slug: exact-slug-from-lutris-net-github
+runner: wine
+
+script:
+  files:
+    - game_archive: https://github.com/hlfredoutrodot/hd-remaster/releases/download/latest/hd-remaster.win.zip
+
+  game:
+    arch: win64
+    exe: $GAMEDIR/drive_c/Game/bin/hde.exe
+    prefix: $GAMEDIR
+    working_dir: $GAMEDIR/drive_c/Game/
+
+  installer:
+    - task:
+        name: create_prefix
+        arch: win64
+        prefix: $GAMEDIR
+    - extract:
+        file: game_archive
+        dst: $GAMEDIR/drive_c/Game/
+
+  wine:
+    dxvk: true
+    overrides:
+      urlmon.dll: n,b
+
