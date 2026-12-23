@@ -98,7 +98,7 @@ Extract-it in an user-right directory, for example C:\\users\\youruser\\, it can
 
 ## Language selection :
 
-Theses langages are furnished with the game. Just add the argument '''language French''' to your shortcut. Simply like that : '''hde.exe language French'''. If you don't do that, the game will be by default in English.
+Theses langages are furnished with the game. Just add the argument ```language French``` to your shortcut. Simply like that : ```hde.exe language French```. If you don't do that, the game will be by default in English.
 
 - English
 
@@ -158,15 +158,15 @@ Please, do not forget to add the DLL present in the \\editor\\plugins\\DLL folde
 
 By default the game keeps his settings in the windows registry. It also seek for the Installation Path and if it's not present, it block the launch of the game. The keys where the settings are stored are in the user section of the registry but the InstallPath key is admin-righted. 
 
-Since that, I added the '''\\bin\\regadd.reg''' to add manually the key when you're admin.
-Fortunately, you no more need this manual add, since the urlmon.dll wrap the registry calls and redirect the '''InstallPath''' key to a fake key.
+Since that, I added the ```\\bin\\regadd.reg``` to add manually the key when you're admin.
+Fortunately, you no more need this manual add, since the urlmon.dll wrap the registry calls and redirect the ```InstallPath``` key to a fake key.
 
-It permit the game to launch without any admin-rights on all systems that you want. (The wine users on linux just have to had a dll redirection '''urlmon = n,b''' in lutris for example.
+It permit the game to launch without any admin-rights on all systems that you want. (The wine users on linux just have to had a dll redirection ```urlmon = n,b``` in lutris for example.
 
 Only the keys necessary to the settings of the game (keys, etc) are stored in the registry, so synced with the other instances of H&D, installed or standalone.
 
 ### Honest part
-The urlmon.dll was made with AI (Gemini) since I have no competencies in C++ programmation and Registry wrapping are hard to made. It was the simplest system to wrap the registry (dxwnd was to complicate and to heavy to just wrap one registry). This little dll doesn't represent any danger or problem, you can also delete it and use the regadd.reg methode instead. I compiled it myself under Linux and it source code is in the '''/bin''' folder of the repository.
+The urlmon.dll was made with AI (Gemini) since I have no competencies in C++ programmation and Registry wrapping are hard to made. It was the simplest system to wrap the registry (dxwnd was to complicate and to heavy to just wrap one registry). This little dll doesn't represent any danger or problem, you can also delete it and use the regadd.reg methode instead. I compiled it myself under Linux and it source code is in the ```/bin``` folder of the repository.
 
 # Credits
 
