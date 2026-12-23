@@ -1,4 +1,4 @@
-<img src="./icon.ico" alt="Icône" width="16" height="16">
+<img src="./icon.ico" alt="Icône" width=10% height=10%>
 
 # Hidden and Dangerous Remaster
 
