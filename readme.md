@@ -9,6 +9,7 @@ H&D Remaster is a version of H&D Deluxe which is mixed with H&D Original files a
 ### Sections
 
 - [Installation on Linux ](https://github.com/hlfredoutrodot/hd-remaster/blob/main/install-linux.md)
+
 - [Cheatcodes](https://github.com/hlfredoutrodot/hd-remaster/blob/main/cheatcodes.md)
 
 ## Improvement list
