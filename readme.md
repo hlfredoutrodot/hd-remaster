@@ -6,6 +6,11 @@
 
 H&D Remaster is a version of H&D Deluxe which is mixed with H&D Original files and others improvement made by the community and me. The aim of this version is to create a fluid game experience playable on modern OS and hardware using moderns drivers without any bugs.
 
+### Sections
+
+- [Installation on Linux ](https://github.com/hlfredoutrodot/hd-remaster/blob/main/install-linux.md)
+- [Cheatcodes](https://github.com/hlfredoutrodot/hd-remaster/blob/main/cheatcodes.md)
+
 ## Improvement list
 
 **binary improvements (thanks to Daemonsteufel):**
@@ -92,7 +97,8 @@ H&D Remaster is a version of H&D Deluxe which is mixed with H&D Original files a
 
 ## Download
 
-1. Download the latest version in the [Release Section](https://github.com/hlfredoutrodot/hd-remaster/releases)
+**Windows users:** Download the latest version in the [Release section](https://github.com/hlfredoutrodot/hd-remaster/releases)
+**Linux users:** see the - [Installation on Linux section ](https://github.com/hlfredoutrodot/hd-remaster/blob/main/install-linux.md)
 
 ## Install stand-alone
 
