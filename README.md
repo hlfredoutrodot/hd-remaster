@@ -56,6 +56,8 @@ H&D Remaster is a version of H&D Deluxe which is mixed with H&D Original files a
 
 - uncensored the game
 
+- made the game standalone and launchable without admin-rights in a folder
+
 - uncensored the game menus
 
 - patched the multiplayer on modern windows (applied [HDDMultiplayerPatch](https://github.com/WJLiddy/HDDMultiplayerPatch))
@@ -90,29 +92,13 @@ H&D Remaster is a version of H&D Deluxe which is mixed with H&D Original files a
 
 1. Download the latest version in the [Release Section](https://github.com/hlfredoutrodot/hd-remaster/releases)
 
-### Antivirus troubleshooting
-
-The game.exe of the remaster was created using bat2exe converter, so game.exe is not signed by Microsoft and it can cause some mistakes. If you won't bypass your antivirus, just launch the game by hde.exe (please keep in mind that this method don't allow you to have custom languages or custom user auto-login, and will not update the game automatically)
-
 ## Install stand-alone
 
-Extract-it in an user-right directory, for example C:\\users\\youruser\\, it can also be \\Documents or another. Launch the game with game.exe or \\bin\\hde.exe if you won’t bypass your antivirus. If a message-box appear, saying that your game isn’t install properly, just launch the \\bin\\reggad.reg to just add the right registry key
+Extract-it in an user-right directory, for example C:\\users\\youruser\\, it can also be \\Documents or another. Launch the game with \\bin\\hde.exe, make a shortcut if necessary to your desktop.
 
-## Install on an existing Hidden and Dangerous Deluxe installation (not advised)
+## Language selection :
 
-Download the archive in the download section, extract it (if asked the extracted files must replace the existing) into your h&d deluxe directory (for me: C:\\Program Files (x86)\\Take2\\Hidden and Dangerous Deluxe). This must be extracted next to the bin and data folders.
-
-After this, you can launch the game with game.exe and not \\bin\\hde.exe, I let you create the shortcut.
-
-Please consider that this installation procedure may cause some conflicts because it's installed in an admin-righted folder but the program is launch with user permissions.
-
-## External Settings
-
-The files in \\bin\\startconfig\\ are configuration files which stores the language settings and the username.
-
-### Language.txt
-
-Here a list of supported language (just replace English by another languages in this list):
+Theses langages are furnished with the game. Just add the argument '''language French''' to your shortcut. Simply like that : '''hde.exe language French'''. If you don't do that, the game will be by default in English.
 
 - English
 
@@ -123,14 +109,6 @@ Here a list of supported language (just replace English by another languages in 
 - Spanish
 
 - Italian
-
-### Username.txt
-
-The username file set the username will be used to launch the game and it also set the multiplayer username
-
-### DoAutoHost.txt
-
-Settings not really useful, may cause some bugs. You can use it to launch the game directly in host mode. Replace it by another text than "No" and it will be taken as a "Yes"
 
 ## Prepacked wrappers
 
@@ -149,6 +127,10 @@ Vulkan is a new and innovative graphical API that offer much more performances a
 For PCs that run with DirectX 11,using the DxWrapper can be a solution to make the game smoother, in particular on Intel Drivers.
 
 → Just copy the files in the \\bin\\wrap\_DirectX\\ to \\bin
+
+## Update
+
+Just verify you're current version in the file "version.txt". If there is a newer, download it in the release section of this repository. Extract it in the folder of the instance you want to update and replace files.
 
 ## Note
 
@@ -169,6 +151,22 @@ You can have this version [here](https://mega.nz/file/oDMg1TYY#dzxXwq7gDOJtkdwIo
 If you seek for the original i3d plugins written by the developers, I give the 3DS Max 3.0 and the 3DS Max 5.0 versions in the file of HD-Remaster in the \\editor\\plugins folder
 
 Please, do not forget to add the DLL present in the \\editor\\plugins\\DLL folder next to the 3DS Max .exe
+
+## The workaround behind the standalone launch
+
+### Explanations
+
+By default the game keeps his settings in the windows registry. It also seek for the Installation Path and if it's not present, it block the launch of the game. The keys where the settings are stored are in the user section of the registry but the InstallPath key is admin-righted. 
+
+Since that, I added the '''\\bin\\regadd.reg''' to add manually the key when you're admin.
+Fortunately, you no more need this manual add, since the urlmon.dll wrap the registry calls and redirect the '''InstallPath''' key to a fake key.
+
+It permit the game to launch without any admin-rights on all systems that you want. (The wine users on linux just have to had a dll redirection '''urlmon = n,b''' in lutris for example.
+
+Only the keys necessary to the settings of the game (keys, etc) are stored in the registry, so synced with the other instances of H&D, installed or standalone.
+
+### Honest part
+The urlmon.dll was made with AI (Gemini) since I have no competencies in C++ programmation and Registry wrapping are hard to made. It was the simplest system to wrap the registry (dxwnd was to complicate and to heavy to just wrap one registry). This little dll doesn't represent any danger or problem, you can also delete it and use the regadd.reg methode instead. I compiled it myself under Linux and it source code is in the '''/bin''' folder of the repository.
 
 # Credits
 
