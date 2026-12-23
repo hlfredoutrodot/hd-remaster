@@ -1,3 +1,5 @@
+<img src="./icon.ico" alt="Icône" width="16" height="16">
+
 # Hidden and Dangerous Remaster
 
 ## What's that
